@@ -1,4 +1,4 @@
-# 🌿 PlantVillage AI
+# PlantVillage AI
 
 Detect plant leaf diseases from a photo. A CNN built from scratch in PyTorch identifies the plant and its condition, and a React web app shows the confidence score and top 3 predictions.
 
@@ -13,7 +13,7 @@ Detect plant leaf diseases from a photo. A CNN built from scratch in PyTorch ide
 ![Prediction result](docs/screenshots/result.png)
 -->
 
-## ✨ Features
+## Features
 
 - Drag and drop a JPG or PNG leaf photo (up to 10 MB)
 - Plant name, disease, healthy/diseased status, confidence and top 3 predictions
@@ -23,7 +23,7 @@ Detect plant leaf diseases from a photo. A CNN built from scratch in PyTorch ide
 - REST API with auto-generated docs
 - Rejects empty, corrupt, oversized and tiny images
 
-## 🍅 What It Can Recognise (15 classes)
+## What It Can Recognise (15 classes)
 
 | Plant | Conditions |
 |---|---|
@@ -31,7 +31,7 @@ Detect plant leaf diseases from a photo. A CNN built from scratch in PyTorch ide
 | Potato | Healthy, Early blight, Late blight |
 | Tomato | Healthy, Bacterial spot, Early blight, Late blight, Leaf mold, Septoria leaf spot, Spider mites, Target spot, Yellow leaf curl virus, Mosaic virus |
 
-## 📊 Model Performance
+## Model Performance
 
 Evaluated on a held-out test set (15% of 20,638 images).
 
@@ -45,7 +45,7 @@ Evaluated on a held-out test set (15% of 20,638 images).
 
 ![Model information page](docs/screenshots/model-info.png)
 
-## 🧠 Model
+## Model
 
 - **Input:** 224×224 RGB, normalised with ImageNet mean and std
 - **Feature extractor:** 3 blocks of Conv (32 → 64 → 128 filters) + ReLU + MaxPool
@@ -54,7 +54,7 @@ Evaluated on a held-out test set (15% of 20,638 images).
 - **Training:** Adam (lr 0.001), CrossEntropyLoss, batch size 32, 15 epochs (best: 13)
 - **Data:** 70/15/15 split, random rotation and horizontal flip on training images
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Layer | Tools |
 |---|---|
@@ -63,7 +63,7 @@ Evaluated on a held-out test set (15% of 20,638 images).
 | Frontend | React 18, Vite, Tailwind CSS, Motion |
 | Training | Google Colab, KaggleHub, scikit-learn, Matplotlib |
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 PlantVillage-AI/
@@ -76,7 +76,7 @@ PlantVillage-AI/
 └── requirements-dev.txt
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 **Prerequisites:** Python 3.10–3.13, Node.js (LTS) and Git.
 
@@ -119,7 +119,7 @@ python -m uvicorn backend.main:app --port 8000
 
 The website and API are both served at <http://localhost:8000>.
 
-## 🔌 API
+## API
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -132,13 +132,13 @@ The website and API are both served at <http://localhost:8000>.
 curl -F "file=@leaf.jpg" http://localhost:8000/api/predict
 ```
 
-## 🏋️ Training
+## Training
 
 1. Open `training/plantvillage_cnn.ipynb` in Google Colab and select a GPU runtime.
 2. Run all cells. The dataset is downloaded with KaggleHub.
 3. Extract the exported `models_export.zip` into `models/`.
 
-## ✅ Tests
+## Tests
 
 ```bash
 pip install -r requirements-dev.txt
@@ -151,28 +151,28 @@ To spot-check the model on real dataset images:
 python tests/check_dataset_samples.py PATH_TO_DATASET --per-class 5
 ```
 
-## ☁️ Deployment
+## Deployment
 
 `frontend/dist` is not committed, so the host has to build the frontend (Node.js is needed during the build).
 
 - **Build command:** `pip install -r requirements.txt && cd frontend && npm install && npm run build`
 - **Start command:** `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
 
-## ⚠️ Limitations
+## Limitations
 
 - Trained on lab-style photos with plain backgrounds, so accuracy on real field photos can be lower.
 - Covers only bell pepper, potato and tomato leaves.
 - Always picks one of the 15 classes, even for an image that is not a leaf, and can be very confident while wrong.
 - A learning project, not a replacement for an agricultural expert.
 
-## 👨‍💻 Author
+## Author
 
 **Muhammad Hayyan**, BSAI student, Dawood University, Karachi
 
-## 🙏 Dataset
+## Dataset
 
 [PlantVillage on Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). Original dataset paper: Hughes and Salathé (2015).
 
-## 📜 License
+## License
 
 This project is for educational purposes.
