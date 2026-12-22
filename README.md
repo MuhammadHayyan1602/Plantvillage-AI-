@@ -165,9 +165,17 @@ python tests/check_dataset_samples.py PATH_TO_DATASET --per-class 5
 - Always picks one of the 15 classes, even for an image that is not a leaf, and can be very confident while wrong.
 - A learning project, not a replacement for an agricultural expert.
 
-## Author
+## Authors
 
-**Muhammad Hayyan**, BSAI student, Dawood University, Karachi
+| Name | Roll Number |
+|---|---|
+| Muhammad Hayyan | 24F-AI-048 |
+| Zain Ali | 24F-AI-010 |
+| Ismal | 24F-AI-012 |
+| Syed Umer Ahmed | 24F-AI-014 |
+| Hassan Zahid | 24F-AI-045 |
+
+BSAI students, Dawood University, Karachi
 
 ## Dataset
 
